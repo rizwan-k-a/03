@@ -1,0 +1,31 @@
+cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
+
+03/
+├── app.py
+├── requirements.txt
+└── Dockerfile
+
+>>Step 1: Create a project folder
+
+mkdir 03
+cd 03
+
+>>Step 2: Build the image
+
+sudo docker build -t program-3 .
+
+>>Check that the image was created:
+
+sudo docker images
+
+>>Step 3: Run the container
+
+sudo docker run -d -p 5000:5000 --name pg3-container program-3
+
+>>Check that the container is running:
+
+sudo docker ps
+
+>>Step 4: Check the output
+
+http://localhost:5000
