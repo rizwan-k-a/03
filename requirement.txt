@@ -29,3 +29,33 @@ sudo docker ps
 >>Step 4: Check the output
 
 http://localhost:5000
+
+------------------------------------------------------------
+>>Ubuntu (with git, minikube, kubectl, and Docker installed)
+
+>>1. Clone the repository
+
+git clone https://github.com/rizwan-k-a/03.git
+cd 03
+
+>>2. Start Minikube using Docker driver
+
+minikube start --driver=docker
+
+>>3. Point Docker CLI to Minikube's Docker daemon & build the image
+
+eval $(minikube docker-env)
+docker build -t program-3:v1 .
+
+>>4. Deploy and expose with kubectl
+
+kubectl create deployment program-3 --image=program-3:v1 --port=5000
+kubectl expose deployment program-3 --type=NodePort --port=5000
+
+>>5. Verify pods, service, and access the app
+
+kubectl get pods
+kubectl get svc
+minikube service program-3 --url
+# Or forward port locally:
+kubectl port-forward svc/program-3 5000:5000
